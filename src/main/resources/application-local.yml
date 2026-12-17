@@ -1,0 +1,13 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: update
+  config:
+    import: optional:file:./local-secrets.properties
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+app:
+  cors-origins: ${CORS_ORIGINS:http://localhost:5173,http://localhost:3000}

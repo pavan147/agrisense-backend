@@ -1,0 +1,35 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: agrisense-backend
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/agrisense_db}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    hikari:
+      connection-init-sql: "SET time_zone = '+00:00'"
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+app:
+  cors-origins: ${CORS_ORIGINS:}
+  jwt:
+    secret: ${JWT_SECRET}
+    issuer: ${JWT_ISSUER:agrisense}
+    expiration-seconds: ${JWT_EXPIRATION_SECONDS:90000}
+logging:
+  level:
+    org.hibernate.orm.jdbc.error: OFF
+    org.hibernate.engine.jdbc.spi.SqlExceptionHelper: OFF

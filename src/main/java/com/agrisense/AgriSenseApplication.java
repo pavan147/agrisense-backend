@@ -1,4 +1,4 @@
-package com.agrisense.backend;
+package com.agrisense;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
